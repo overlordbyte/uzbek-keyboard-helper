@@ -306,9 +306,12 @@ fn show_menu(hwnd: HWND) {
 fn create_icon(size: usize, active: bool) -> HICON {
     // 32-bit BGRA colour data; the AND mask is ignored when alpha is present
     // but must still be supplied (1 bit per pixel, rows padded to 16 bits).
-    let bgra: Vec<u8> = icon::rgba(size, active)
-        .chunks_exact(4)
-        .flat_map(|p| [p[2], p[1], p[0], p[3]])
+    let rgba = icon::rgba(size, active);
+    let bgra: Vec<u8> = rgba
+        .as_chunks::<4>()
+        .0
+        .iter()
+        .flat_map(|&[r, g, b, a]| [b, g, r, a])
         .collect();
     let mask = vec![0u8; size.div_ceil(16) * 2 * size];
     // SAFETY: buffers match the declared size and bit depths.

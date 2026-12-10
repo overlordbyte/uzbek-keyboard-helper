@@ -90,12 +90,19 @@ impl Shared {
     }
 
     pub fn record_undo(&self) {
-        // Saturating: never underflow even if counts race with a reset.
-        let _ = self
-            .conversions
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| {
-                Some(n.saturating_sub(1))
-            });
+        // Saturating decrement: the count never underflows.
+        let mut current = self.conversions.load(Ordering::Relaxed);
+        while current > 0 {
+            match self.conversions.compare_exchange_weak(
+                current,
+                current - 1,
+                Ordering::Relaxed,
+                Ordering::Relaxed,
+            ) {
+                Ok(_) => break,
+                Err(actual) => current = actual,
+            }
+        }
         self.wake();
     }
 

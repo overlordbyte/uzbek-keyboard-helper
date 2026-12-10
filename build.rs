@@ -66,8 +66,8 @@ fn dib(size: usize) -> Vec<u8> {
     out.extend_from_slice(&[0; 24]); // compression, sizes, resolution, colours
 
     for row in rgba.chunks_exact(size * 4).rev() {
-        for p in row.chunks_exact(4) {
-            out.extend_from_slice(&[p[2], p[1], p[0], p[3]]);
+        for [r, g, b, a] in row.as_chunks::<4>().0 {
+            out.extend_from_slice(&[*b, *g, *r, *a]);
         }
     }
     out.extend(std::iter::repeat_n(0u8, mask_row * size));

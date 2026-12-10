@@ -123,6 +123,11 @@ mod tests {
     #[test]
     fn inactive_icon_is_grey() {
         let px = rgba(16, false);
-        assert!(px.chunks(4).all(|p| p[0] == p[1] && p[1] == p[2]));
+        assert!(
+            px.as_chunks::<4>()
+                .0
+                .iter()
+                .all(|[r, g, b, _]| r == g && g == b)
+        );
     }
 }
