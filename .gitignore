@@ -1,17 +1,10 @@
-# Build outputs
-publish/
-bin/
-obj/
-
-# Local build helpers (Docker-based, not needed on GitHub Actions)
-ca-bundle.crt
-export-certs.ps1
-build.bat
+/target
+*.pdb
 
 # IDE
 .vs/
-*.user
-*.suo
+.vscode/
+.idea/
 
 # OS
 Thumbs.db

@@ -1,0 +1,42 @@
+[package]
+name = "uzbek-keyboard-helper"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Yengil Windows fon dasturi: sh, ch, o', g' birikmalarini avtomatik ş, ç, ö, ğ harflariga almashtiradi"
+license = "MIT"
+repository = "https://github.com/overlordbyte/uzbek-keyboard-helper"
+publish = false
+
+[[bin]]
+name = "UzbekKeyboardHelper"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[build-dependencies]
+winresource = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+debug = false
